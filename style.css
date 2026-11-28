@@ -1,0 +1,434 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --subtext: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --chip-bg: #e2e8f0;
+  --formula-bg: #f8fafc;
+}
+
+body.dark-mode {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --subtext: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --chip-bg: #334155;
+  --formula-bg: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: 85px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 450px;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.45rem;
+}
+
+#theme-toggle {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+#today-study-banner {
+  margin-top: 8px;
+  background: var(--primary);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.timer-card {
+  text-align: center;
+}
+
+.timer-presets, .formula-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.chip {
+  background: var(--chip-bg);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.chip.active {
+  background: var(--primary);
+  color: white;
+}
+
+#timer-display {
+  font-size: 3.4rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#start-btn { background: var(--primary); color: white; padding: 10px 22px; font-size: 1rem; }
+#reset-btn { background: var(--chip-bg); color: var(--text); padding: 10px 18px; font-size: 1rem; }
+.add-btn { background: #16a34a; color: white; padding: 8px 14px; }
+
+.distraction-text {
+  font-size: 0.85rem;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+input, select, textarea {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+input[type="text"], textarea {
+  flex: 1;
+  width: 100%;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--chip-bg);
+  border-radius: 5px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #16a34a;
+  transition: width 0.3s ease;
+}
+
+.clean-list {
+  list-style: none;
+}
+
+.clean-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.tag {
+  background: var(--chip-bg);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  margin-right: 6px;
+  font-weight: bold;
+}
+
+.del-btn {
+  background: transparent;
+  color: #ef4444;
+  font-size: 1rem;
+  padding: 2px 6px;
+}
+
+.formula-box {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formula-item {
+  background: var(--formula-bg);
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  font-size: 0.9rem;
+}
+
+.sub-text {
+  font-size: 0.85rem;
+  color: var(--subtext);
+  margin-bottom: 8px;
+}
+
+.ai-btn {
+  background: var(--primary);
+  color: white;
+  padding: 9px 14px;
+  flex: 1;
+}
+
+.ai-btn.secondary {
+  background: #0d9488;
+}
+
+.media-btn {
+  flex: 1;
+  background: var(--chip-bg);
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.media-btn.recording {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.nav-btn {
+  flex: 1;
+  max-width: 210px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.nav-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Colorful Sticky Notepad */
+.note-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.color-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.color-dot.selected {
+  border-color: var(--text);
+  transform: scale(1.15);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sticky-note {
+  padding: 12px;
+  border-radius: 12px;
+  color: #1e293b;
+  font-size: 0.88rem;
+  position: relative;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+  word-wrap: break-word;
+  min-height: 85px;
+}
+
+.sticky-note .del-note {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+/* Flashcards */
+.flashcards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.flashcard {
+  background: var(--formula-bg);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.flashcard.flipped {
+  background: var(--primary);
+  color: white;
+}
+
+.flashcard img {
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 8px;
+  margin-top: 6px;
+  display: block;
+}
+
+.fc-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+/* PIN Lock Overlay */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.pin-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.pin-field {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 10px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+#lock-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+

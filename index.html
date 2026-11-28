@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>CBSE 10th Board Prep</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <!-- PIN Lock Screen -->
+  <div id="pin-screen" class="pin-overlay" style="display:none;">
+    <div class="pin-box">
+      <h2 id="pin-title">🔒 Set Your Study PIN</h2>
+      <p id="pin-subtitle" class="sub-text">Create a 4-digit PIN to keep your notes & progress private:</p>
+      <input type="password" id="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" class="pin-field">
+      <button id="pin-submit-btn" class="add-btn" style="width:100%; margin-top:10px;" onclick="handlePinSubmit()">Save PIN & Enter</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Header + Personal Greeting + Dark Mode -->
+    <header>
+      <div class="header-top">
+        <div>
+          <h1 id="welcome-title" onclick="editSisterName()" style="cursor:pointer;" title="Tap to edit name">🎯 All the Best!</h1>
+          <small class="sub-text">Tap title to set your name ✏️</small>
+        </div>
+                <div style="display:flex; gap:6px;">
+          <button id="lock-btn" onclick="lockAppNow()" title="Lock App">🔒</button>
+          <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark</button>
+        </div>
+
+      </div>
+      <p id="today-study-banner">⏱️ Studied Today: <strong id="total-studied">0 mins</strong></p>
+    </header>
+
+
+    <!-- ==================== PAGE 1: STUDY HOME ==================== -->
+    <main id="page-home">
+      <!-- 1. Strict Focus Timer -->
+      <section class="card timer-card">
+        <h2>🔥 Strict Focus Timer</h2>
+        <div class="timer-presets">
+          <button class="chip" onclick="setTimerMinutes(25)">25m</button>
+          <button class="chip" onclick="setTimerMinutes(45)">45m</button>
+          <button class="chip" onclick="setTimerMinutes(60)">60m</button>
+        </div>
+        <div id="timer-display">25:00</div>
+        <p id="status-msg">Stay on this screen while studying!</p>
+        <div class="btn-group">
+          <button id="start-btn" onclick="startTimer()">Start Focus</button>
+          <button id="reset-btn" onclick="resetTimer()">Reset</button>
+        </div>
+        <p class="distraction-text">Distractions today: <span id="distraction-count">0</span></p>
+      </section>
+
+      <!-- 2. Exam Calendar & Reminders -->
+      <section class="card">
+        <h2>📅 Exam Calendar & Reminders</h2>
+        <div class="input-row">
+          <input type="text" id="exam-subject" placeholder="Exam (e.g. Maths Board)">
+          <input type="date" id="exam-date">
+          <button class="add-btn" onclick="addExamDate()">Add</button>
+        </div>
+        <ul id="exam-list" class="clean-list"></ul>
+      </section>
+
+      <!-- 3. Custom CBSE Topic Checklist -->
+      <section class="card">
+        <h2>📚 My CBSE Checklist (<span id="progress-text">0%</span>)</h2>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+        <div class="input-row">
+          <select id="subject-select">
+            <option value="Maths">Maths</option>
+            <option value="Science">Science</option>
+            <option value="SST">SST</option>
+            <option value="English">English</option>
+            <option value="2nd Lang">2nd Lang</option>
+          </select>
+          <input type="text" id="topic-input" placeholder="Enter chapter or topic...">
+          <button class="add-btn" onclick="addTopic()">+</button>
+        </div>
+        <ul id="subject-list" class="clean-list"></ul>
+      </section>
+
+      <!-- 4. CBSE Formula Vault -->
+      <section class="card">
+        <h2>🧪 CBSE Formula Vault</h2>
+        <div class="formula-tabs">
+          <button class="chip active" onclick="filterFormulas('All', this)">All</button>
+          <button class="chip" onclick="filterFormulas('Maths', this)">Maths</button>
+          <button class="chip" onclick="filterFormulas('Science', this)">Science</button>
+        </div>
+        <div id="formula-container" class="formula-box"></div>
+        <div class="input-row" style="margin-top: 10px;">
+          <select id="new-formula-cat">
+            <option value="Maths">Maths</option>
+            <option value="Science">Science</option>
+          </select>
+          <input type="text" id="new-formula-text" placeholder="Add your own formula...">
+          <button class="add-btn" onclick="addFormula()">Save</button>
+        </div>
+      </section>
+
+      <!-- 5. AI Doubt Solver -->
+      <section class="card">
+        <h2>🤖 AI Doubt Solver</h2>
+        <p class="sub-text">Type, speak, or upload a photo of your NCERT question:</p>
+        <div class="input-row">
+          <button type="button" id="voice-btn" class="media-btn" onclick="startVoiceDoubt()">🎤 Speak Doubt</button>
+          <label for="doubt-photo" class="media-btn" style="text-align:center; cursor:pointer;">📷 Photo of Question</label>
+          <input type="file" id="doubt-photo" accept="image/*" capture="environment" style="display:none;" onchange="scanPhotoDoubt(event)">
+        </div>
+        <div id="photo-preview-box" style="display:none; margin-bottom:10px; text-align:center;">
+          <img id="photo-preview" style="max-width:100%; max-height:150px; border-radius:8px; border:1px solid var(--border);" />
+          <p id="ocr-status" class="sub-text" style="margin-top:4px; font-weight:bold; color:var(--primary);"></p>
+        </div>
+        <textarea id="doubt-input" rows="3" placeholder="Your question will appear here (or type directly)..."></textarea>
+        <div class="btn-group" style="margin-top: 8px;">
+          <button class="ai-btn" onclick="askAI('gemini')">Ask Gemini ✨</button>
+          <button class="ai-btn secondary" onclick="askAI('chatgpt')">Ask ChatGPT 💬</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== PAGE 2: FLASHCARDS & NOTEPAD ==================== -->
+    <main id="page-cards" style="display:none;">
+      
+      <!-- 1. Colorful Sticky Notepad -->
+      <section class="card">
+        <h2>📝 Quick Sticky Notepad</h2>
+        <p class="sub-text">Jot down quick formulas, reminders, or key points:</p>
+        <textarea id="note-input" rows="2" placeholder="Write a quick note..."></textarea>
+        <div class="note-controls">
+          <div class="color-picker">
+            <span class="color-dot selected" style="background:#fef08a;" onclick="selectNoteColor('#fef08a', this)"></span>
+            <span class="color-dot" style="background:#fbcfe8;" onclick="selectNoteColor('#fbcfe8', this)"></span>
+            <span class="color-dot" style="background:#bbf7d0;" onclick="selectNoteColor('#bbf7d0', this)"></span>
+            <span class="color-dot" style="background:#bae6fd;" onclick="selectNoteColor('#bae6fd', this)"></span>
+          </div>
+          <button class="add-btn" onclick="addStickyNote()">Pin Note 📌</button>
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+
+      <!-- 2. All-Subjects Flashcards -->
+      <section class="card">
+        <h2>🗂️ CBSE Flashcards (Tap to Flip)</h2>
+        
+        <!-- Subject Filter -->
+        <div class="formula-tabs" style="flex-wrap:wrap;">
+          <button class="chip active" onclick="filterCards('All', this)">All</button>
+          <button class="chip" onclick="filterCards('Maths', this)">Maths</button>
+          <button class="chip" onclick="filterCards('Science', this)">Science</button>
+          <button class="chip" onclick="filterCards('SST', this)">SST</button>
+          <button class="chip" onclick="filterCards('English', this)">English</button>
+          <button class="chip" onclick="filterCards('2nd Lang', this)">2nd Lang</button>
+        </div>
+
+        <!-- Flashcard Deck Display -->
+        <div id="flashcards-grid" class="flashcards-grid"></div>
+
+        <hr class="divider">
+
+        <!-- Add Manual or Camera Flashcard -->
+        <h3>➕ Create or Snap Flashcard</h3>
+        <div class="input-row" style="margin-top:8px;">
+          <select id="fc-subject">
+            <option value="Maths">Maths</option>
+            <option value="Science">Science</option>
+            <option value="SST">SST</option>
+            <option value="English">English</option>
+            <option value="2nd Lang">2nd Lang</option>
+          </select>
+          <label for="fc-photo" class="media-btn" style="text-align:center; cursor:pointer;">📷 Snap / Upload Card Photo</label>
+          <input type="file" id="fc-photo" accept="image/*" capture="environment" style="display:none;" onchange="handleFlashcardPhoto(event)">
+        </div>
+        <p id="fc-photo-status" class="sub-text" style="color:#16a34a; font-weight:bold;"></p>
+        <input type="text" id="fc-front" placeholder="Front: Question / Term (optional if photo uploaded)" style="margin-bottom:6px;">
+        <input type="text" id="fc-back" placeholder="Back: Answer / Formula / Explanation" style="margin-bottom:8px;">
+        <button class="add-btn" style="width:100%;" onclick="addFlashcard()">Save Flashcard</button>
+
+        <hr class="divider">
+
+        <!-- AI Flashcard Generator -->
+        <h3>✨ Generate Flashcards with AI</h3>
+        <p class="sub-text">Enter a CBSE chapter to generate Q&A flashcards via Gemini:</p>
+        <div class="input-row">
+          <input type="text" id="ai-fc-topic" placeholder="e.g. Light Reflection & Refraction">
+          <button class="ai-btn" style="flex:0 0 auto;" onclick="generateFlashcardsAI()">Ask AI ✨</button>
+        </div>
+        <textarea id="ai-fc-paste" rows="2" placeholder="Paste AI flashcards here (Format: Question | Answer per line) to add all at once..."></textarea>
+        <button class="media-btn" style="width:100%; margin-top:6px;" onclick="importAIFlashcards()">📥 Import Pasted Flashcards</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-btn active" onclick="switchPage('home')">🏠 Study Home</button>
+    <button id="nav-cards" class="nav-btn" onclick="switchPage('cards')">🗂️ Flashcards & Notes</button>
+  </nav>
+
+  <script src="https://jsdelivr.net"></script>
+  <script src="script.js"></script>
+</body>
+</html>
